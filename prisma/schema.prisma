@@ -16,7 +16,14 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
-  posts         Post[]    // Relación de uno a muchos con Post
+  posts         Post[]    
+  
+  // --- NUEVAS RELACIONES AGREGADAS ---
+  contacts        Contact[] @relation("UserContacts")
+  friendOfContacts Contact[] @relation("UserFriendContacts")
+  messages        Message[]
+  // -----------------------------------
+
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 }
@@ -66,4 +73,32 @@ model Post {
   updatedAt DateTime @updatedAt
 
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+model Contact {
+  id        String   @id @default(cuid())
+  // Un contacto conecta a dos usuarios (quien inicia y con quién habla)
+  userId    String
+  friendId  String
+  createdAt DateTime @default(now())
+
+  user   User @relation("UserContacts", fields: [userId], references: [id], onDelete: Cascade)
+  friend User @relation("UserFriendContacts", fields: [friendId], references: [id], onDelete: Cascade)
+
+  // Mensajes asociados a esta relación de contacto/conversación
+  messages Message[]
+
+  @@unique([userId, friendId]) // Evita duplicar el mismo contacto
+}
+
+model Message {
+  id        String   @id @default(cuid())
+  content   String   @db.Text // Aquí irá el texto del mensaje o la URL de la foto/video de Supabase
+  isMedia   Boolean  @default(false) // Opcional: Para identificar rápidamente si el content es un archivo multimedia
+  senderId  String   // Quién envía el mensaje
+  contactId String   // A qué conversación/contacto pertenece
+  createdAt DateTime @default(now())
+
+  sender  User    @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
 }

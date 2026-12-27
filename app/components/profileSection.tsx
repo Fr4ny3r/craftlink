@@ -25,7 +25,7 @@ export default async function ProfileSection() {
             <button type="submit" className="hidden md:flex bg-red-600 p-4 rounded-xl text-xl font-bold">Cerrar sesión</button>
           </form>
         </div>
-        <div className="text-base h-fit p-8 rounded-md w-full">
+        <div className="text-base p-8 overflow-y-auto h-[calc(100dvh-12rem)] rounded-md w-full">
           <CargarPost />
         </div>
         </>
