@@ -1,8 +1,8 @@
 import { auth, signIn, signOut } from "@/src/auth" // O la ruta donde exportaste auth, signIn y signOut
 
 import { Session } from "../types"
-import AddPost from "./AddPost"
-import CargarPost from "./CargarPost"
+import AddPost from "./Post/AddPost"
+import CargarPost from "./Post/CargarPost"
 
 export default async function ProfileSection() {
   const session = await auth()

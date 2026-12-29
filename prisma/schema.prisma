@@ -8,6 +8,43 @@ datasource db {
   directUrl = env("craftSTORAGE_POSTGRES_URL_NON_POOLING")
 }
 
+// --- ENUMS ---
+
+enum Edition {
+  JAVA
+  BEDROCK
+  CROSSPLAY
+}
+
+enum ContactStatus {
+  PENDING
+  ACCEPTED
+  BLOCKED
+}
+
+enum SquadRole {
+  OWNER
+  MOD
+  MEMBER
+}
+
+enum ReportReason {
+  GRIEFING
+  HACKING
+  TOXIC
+  SCAM
+  OTHER
+}
+
+enum ReportStatus {
+  PENDING
+  REVIEWED
+  ACTION_TAKEN
+  DISMISSED
+}
+
+// --- AUTH & CORE USER ---
+
 model User {
   id            String    @id @default(cuid())
   name          String?
@@ -16,16 +53,20 @@ model User {
   image         String?
   accounts      Account[]
   sessions      Session[]
-  posts         Post[]    
-  
-  // --- NUEVAS RELACIONES AGREGADAS ---
-  contacts        Contact[] @relation("UserContacts")
-  friendOfContacts Contact[] @relation("UserFriendContacts")
-  messages        Message[]
-  // -----------------------------------
+  posts         Post[]
 
-  createdAt     DateTime  @default(now())
-  updatedAt     DateTime  @updatedAt
+  profile          PlayerProfile?
+  swipesSent       Swipe[]         @relation("SwipeFrom")
+  swipesReceived   Swipe[]         @relation("SwipeTo")
+  contacts         Contact[]       @relation("UserContacts")
+  friendOfContacts Contact[]       @relation("UserFriendContacts")
+  messagesSent     Message[]
+  squadMemberships SquadMember[]
+  reportsFiled     Report[]        @relation("ReportsFiled")
+  reportsReceived  Report[]        @relation("ReportsReceived")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 }
 
 model Account {
@@ -45,6 +86,7 @@ model Account {
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
   @@unique([provider, providerAccountId])
+  @@index([userId])
 }
 
 model Session {
@@ -53,6 +95,8 @@ model Session {
   userId       String
   expires      DateTime
   user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
 }
 
 model VerificationToken {
@@ -63,7 +107,9 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-model Post {   
+// --- SOCIAL / FEED ---
+
+model Post {
   id        String   @id @default(cuid())
   title     String
   desc      String   @db.Text
@@ -73,32 +119,129 @@ model Post {
   updatedAt DateTime @updatedAt
 
   author User @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  @@index([authorId, createdAt])
 }
 
 model Contact {
-  id        String   @id @default(cuid())
-  // Un contacto conecta a dos usuarios (quien inicia y con quién habla)
+  id        String        @id @default(cuid())
   userId    String
   friendId  String
-  createdAt DateTime @default(now())
+  status    ContactStatus @default(PENDING)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
 
-  user   User @relation("UserContacts", fields: [userId], references: [id], onDelete: Cascade)
-  friend User @relation("UserFriendContacts", fields: [friendId], references: [id], onDelete: Cascade)
-
-  // Mensajes asociados a esta relación de contacto/conversación
+  user     User      @relation("UserContacts", fields: [userId], references: [id], onDelete: Cascade)
+  friend   User      @relation("UserFriendContacts", fields: [friendId], references: [id], onDelete: Cascade)
   messages Message[]
 
-  @@unique([userId, friendId]) // Evita duplicar el mismo contacto
+  @@unique([userId, friendId])
+  @@index([userId, status])
+  @@index([friendId, status])
 }
 
 model Message {
   id        String   @id @default(cuid())
-  content   String   @db.Text // Aquí irá el texto del mensaje o la URL de la foto/video de Supabase
-  isMedia   Boolean  @default(false) // Opcional: Para identificar rápidamente si el content es un archivo multimedia
-  senderId  String   // Quién envía el mensaje
-  contactId String   // A qué conversación/contacto pertenece
+  content   String   @db.Text
+  isMedia   Boolean  @default(false)
+  senderId  String
+  contactId String?
+  squadId   String?
   createdAt DateTime @default(now())
 
-  sender  User    @relation(fields: [senderId], references: [id], onDelete: Cascade)
-  contact Contact @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  sender  User     @relation(fields: [senderId], references: [id], onDelete: Cascade)
+  contact Contact? @relation(fields: [contactId], references: [id], onDelete: Cascade)
+  squad   Squad?   @relation(fields: [squadId], references: [id], onDelete: Cascade)
+
+  @@index([contactId, createdAt])
+  @@index([squadId, createdAt])
+  @@index([senderId])
+}
+
+// --- MINECRAFT DIRECTORY & SQUADS ---
+
+model PlayerProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  gamertag    String
+  edition     Edition
+  mcVersion   String[]
+  region      String
+  playStyles  String[]
+  timezone    String
+  activeHours Int[]
+  hasMic      Boolean  @default(false)
+  trustScore  Int      @default(100)
+  bio         String?  @db.VarChar(500)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([edition, mcVersion])
+  @@index([region, trustScore])
+}
+
+model Swipe {
+  id        String   @id @default(cuid())
+  fromId    String
+  toId      String
+  liked     Boolean
+  createdAt DateTime @default(now())
+
+  from User @relation("SwipeFrom", fields: [fromId], references: [id], onDelete: Cascade)
+  to   User @relation("SwipeTo", fields: [toId], references: [id], onDelete: Cascade)
+
+  @@unique([fromId, toId])
+  @@index([toId, liked])
+}
+
+model Squad {
+  id           String   @id @default(cuid())
+  name         String
+  edition      Edition
+  mcVersion    String[]   @default(["Latest"])
+  serverHost   String?
+  webhookUrl   String?
+  webhookToken String?
+  isPublic     Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  members  SquadMember[]
+  messages Message[]
+
+  @@index([edition, isPublic])
+}
+
+model SquadMember {
+  id       String    @id @default(cuid())
+  squadId  String
+  userId   String
+  role     SquadRole @default(MEMBER)
+  joinedAt DateTime  @default(now())
+
+  squad Squad @relation(fields: [squadId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([squadId, userId])
+  @@index([userId])
+}
+
+model Report {
+  id          String       @id @default(cuid())
+  reporterId  String
+  reportedId  String
+  reason      ReportReason
+  evidenceUrl String?
+  status      ReportStatus @default(PENDING)
+  notes       String?      @db.Text
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+
+  reporter User @relation("ReportsFiled", fields: [reporterId], references: [id], onDelete: Cascade)
+  reported User @relation("ReportsReceived", fields: [reportedId], references: [id], onDelete: Cascade)
+
+  @@index([reportedId, status])
+  @@index([reporterId])
 }

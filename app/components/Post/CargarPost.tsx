@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Post } from "../types"
+import { Post } from "../../types"
 
 export default function CargarPost() {
     const [Posts, setPosts] = useState<Post[]>([])

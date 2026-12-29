@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import PostSection from "./PostSection"
+import PostSection from "../Post/PostSection"
 
 export default function AddPost() {
   const [title, setTitle] = useState("")

@@ -1,17 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import Contactos from "./Contactos"
+import Contactos from "../Contactos"
 import { useState } from "react"
 import { signIn, signOut } from "next-auth/react"
 import type { Session } from "next-auth"
-
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 export default function SidebarClient({ session }: { session: Session | null }) {
-  const [section, setSection] = useState<"explorar" | "grupos" | "perfil" | "denuncias">("explorar")
-  // const Estilo = session?.user?.EstiloJuego || "ALL"
   const Estilo = ["Todo", "Vanilla", "PVP", "Multiplayer", "Mods", "Construccion", "Roleplay", ]
 
-
+  const pathname = usePathname();
 
   return (
     <div className="flex  flex-1 relative text-gray-500">
@@ -19,40 +18,39 @@ export default function SidebarClient({ session }: { session: Session | null }) 
     <aside className="fixed lg:sticky left-0 z-30 h-[calc(100vh-3rem)] w-65 bg-[var(--surface)] border-r border-white/[0.06] flex flex-col overflow-y-auto transition-transform duration-200 -translate-x-full lg:translate-x-0 p-4 gap-6">
       <nav className="flex flex-col gap-1.5">
         <p className="px-2.5 text-[11px] font-semibold uppercase tracking-wider text-gray-500 mb-1">Explorar</p>
+        <Link href="/discover" data-nav="discover" className={pathname === "/discover" ? "nav-btn flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
+            </svg>
+            Descubrir
+        </Link>
 
-        <button onClick={() => setSection("explorar")} data-nav="discover" className={section === "explorar" ? "nav-btn flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/>
-          </svg>
-          Descubrir
-        </button>
-
-        <button onClick={() => setSection("grupos")} data-nav="groups" className={section === "grupos" ? "nav-btn flex justify-between gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
+        <Link href="/groups" data-nav="groups" className={pathname === "/groups" ? "nav-btn flex justify-between gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
           <span className="flex items-center gap-3">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
             </svg>
             Escuadrones
           </span>
-          <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-brand/15 text-brand">2</span>
-        </button>
+          <span className="text-[11px] font-mono px-1.5 py-0.5 rounded text-red-500 font-semibold">2</span>
+        </Link>
 
-        <button onClick={() => setSection("perfil")} data-nav="profile" className={section === "perfil" ? "nav-btn flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+        <Link href="/profile" data-nav="profile" className={pathname === "/profile" ? "nav-btn flex items-center gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
+          <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
           </svg>
           Mi Perfil
-        </button>
+        </Link>
 
-        <button onClick={() => setSection("denuncias")} data-nav="reports" className={section === "denuncias" ? "nav-btn flex justify-between gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
+        <Link href="/reports" data-nav="reports" className={pathname === "/reports" ? "nav-btn flex justify-between gap-3 px-3 py-2 rounded-xl text-sm font-medium transition bg-[var(--brand)]/15 text-[var(--brand)] outline outline-[var(--brand)]/30" : " nav-btn flex items-center justify-between px-3 py-2.5 rounded-xl text-sm font-normal transition"}>
           <span className="flex items-center gap-3">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/>
             </svg>
             Denuncias
           </span>
           <span id="sidebarReportCount" className="text-[11px] font-mono px-1.5 py-0.5 rounded text-red-500 font-semibold">1</span>
-        </button>
+        </Link>
       </nav>
 
       <div className="border-t border-white/[0.06]"></div>
@@ -102,8 +100,8 @@ export default function SidebarClient({ session }: { session: Session | null }) 
         {/* <!-- Toggle Solo con Micrófono --> */}
         <label className="flex items-center justify-between cursor-pointer bg-[var(--background)]/70 px-3 py-2.5 rounded-xl border border-white/[0.06]">
           <span className="text-xs font-medium text-gray-300 flex items-center gap-2">
-            <svg className="w-4 h-4 text-[var(--brand)]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+            <svg className="w-4 h-4 text-[var(--brand)]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
             </svg>
             Solo con micrófono
           </span>
