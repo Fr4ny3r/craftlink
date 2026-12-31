@@ -6,6 +6,7 @@ import { colorProfile, EDITION_COLORS } from "../../types"
 import { Session } from "../../types"
 import AddPost from "../Post/AddPost"
 import CargarPost from "../Post/CargarPost"
+import { SteveDiamondSprite } from "../SteveCanva"
 
 export default async function ProfileSection() {
   const session = await auth()
@@ -38,9 +39,9 @@ export default async function ProfileSection() {
     <div className="w-full">
       {session?.user ? (
         <>
-        <div className="flex justify-between md:justify-between items-center gap-2 py-2 px-8 rounded-md w-full h-10 md:h-fit bg-[var(--surface)] border-2 border-[var(--surface2)]/30 hover:bg-surface2/80 rounded-2xl card-border p-4 gap-3 transition group">
+        <div className="flex justify-between md:justify-between items-center gap-2 py-2 px-8 rounded-md w-full h-10 md:h-fit bg-[var(--surface)] border-2 border-[var(--surface2)]/30 rounded-2xl card-border p-4 gap-3 transition group">
           <p className="flex md:hidden gap-2 items-end"><span className="font-bold text-2xl">Hola, </span> {session.user.name?.split(" ")[0].toLocaleUpperCase()}</p>
-          <div className="flex gap-2 items-center">
+          <div className="flex gap-4 items-center">
             <span className={`bg-${colorProfile[Math.floor(Math.random() * colorProfile.length)]}/10 border-1 border-gray-700 rounded-xl  flex items-center justify-center font-semibold text-white w-16 h-16 rounded-xl`}> {usuario.gamertag.slice(0, 2).toUpperCase()} </span>
           <span className="hidden md:flex flex-col gap-1">
             {session.user.name?.toLocaleUpperCase()}
@@ -55,7 +56,9 @@ export default async function ProfileSection() {
             </p>
           </span>
           </div>
-
+          <div className="scale-600 -translate-y-2 -translate-x-5 hidden lg:flex">
+            <SteveDiamondSprite />
+          </div>
         <div className="hidden md:flex flex-col text-[12px] gap-1 items-center">
           <form className=""
             action={async () => {

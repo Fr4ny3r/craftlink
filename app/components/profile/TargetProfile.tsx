@@ -11,7 +11,7 @@ export default async function TargetProfile({ usuario }: { usuario: PlayerProfil
           <>
           <article className="relative bg-[var(--surface)] border-2 h-70 w-100 border-[var(--surface2)]/30 hover:bg-surface2/80 rounded-2xl card-border max-w-md p-4 flex flex-col gap-3 transition group">
                   {session?.user?.id === usuario.userId && (
-                    <span className="absolute top-0 left-0 text-[11px] px-4 py-2 font-mono rounded-xl text-[var(--brand)]">Tú</span>
+                    <span className="absolute top-0 left-0 z-5 text-[12px] px-4 py-2 font-mono rounded-xl text-[var(--brand)]">Tú</span>
                   )}
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-center gap-3 min-w-0">
@@ -20,7 +20,7 @@ export default async function TargetProfile({ usuario }: { usuario: PlayerProfil
                           {usuario.profilephoto ? (
                             <img src={usuario.profilephoto} alt="Profile" className="w-full h-full object-cover rounded-xl" />
                           ) : ( 
-                            <span className={`bg-${colorProfile[randomNumber]}/10 border-2 border-${colorProfile[randomNumber]}/30 rounded-xl  w-full h-full flex items-center justify-center text-white`}> {usuario.gamertag.slice(0, 2).toUpperCase()} </span>
+                            <span className={`bg-${colorProfile[randomNumber]}/10 border-2 border-[var(--surface2)] rounded-xl  w-full h-full flex items-center justify-center text-white`}> {usuario.gamertag.slice(0, 2).toUpperCase()} </span>
                           )}
                         </div>
                         <span className={`w-3 h-3 rounded-full border-2 border-[var(--surface)] absolute -bottom-0.5 -right-0.5 ${usuario.online ? 'bg-green-500 online-dot' : 'bg-gray-500'} `}></span>

@@ -18,13 +18,16 @@ export default async function ProfilePage() {
 
     
     return (
-    <section className="relative flex flex-row flex-wrap items-start justify-start gap-4 p-4 w-full h-fit text-white">
+    <section className="relative flex flex-row flex-wrap items-end justify-start gap-4 p-4 w-full h-fit text-white">
         
         <ProfileSection />
         {usuario ? session.user?.id === usuario.userId && (
-        <div className="w-full flex justify-between border border-[var(--surface)] rounded-lg px-12 py-8">
-        <p className=" flex-1 mr-12">{usuario.bio ? usuario.bio : "Sin biografía"}</p>
-            <span className="relative">
+        <div className="w-full flex justify-between border border-[var(--surface)] rounded-lg ">
+        <div className="m-6 flex-1 h-">
+            <p className="text-lg text-white/30">Tus Servidores -</p>
+            <div className="border-3 border-[var(--surface2)] bg-[var(--surface)] rounded-xl p-2 h-60 m-2">asd</div>
+        </div>
+            <span className="relative mx-12 my-8">
                 <button className="absolute gap-2 text-2xl font-bold opacity-0 flex justify-center items-center z-10 left-0 top-0 w-full h-full rounded-2xl hover:bg-black/30 cursor-pointer hover:border-2 hover:opacity-100 hover:border-white hover:backdrop-blur-[2px] transition duration-200">
                 <p>Editar</p>
                 |
@@ -34,6 +37,9 @@ export default async function ProfilePage() {
             </span>
         </div>
         ) : null}
+        <div className="flex w-full h-full flex-1">
+            .
+        </div>
     </section>
     ) 
 }
