@@ -28,7 +28,7 @@ export default function BarMenu() {
       </Link>
     </div>
 
-    <div className="flex items-center bg-bg p-1 rounded-xl border border-white/[0.06]" role="tablist" aria-label="Edición de Minecraft">
+    <div className="hidden md:flex items-center bg-bg p-1 rounded-xl border border-white/[0.06]" role="tablist" aria-label="Edición de Minecraft">
       <button onClick={() => setEdition("java")} data-edition-btn="JAVA" className={edition === "java" ? "edition-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5 bg-[var(--foreground)]/4 text-white" : "text-gray-400 edition-btn px-3 sm:px-4 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all flex items-center gap-1.5"}>
         <span className="w-2 h-2 rounded-full bg-[var(--java)]"></span> Java
       </button>

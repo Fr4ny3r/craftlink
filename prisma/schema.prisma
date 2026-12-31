@@ -161,20 +161,22 @@ model Message {
 // --- MINECRAFT DIRECTORY & SQUADS ---
 
 model PlayerProfile {
-  id          String   @id @default(cuid())
-  userId      String   @unique
-  gamertag    String
-  edition     Edition
-  mcVersion   String[]
-  region      String
-  playStyles  String[]
-  timezone    String
-  activeHours Int[]
-  hasMic      Boolean  @default(false)
-  trustScore  Int      @default(100)
-  bio         String?  @db.VarChar(500)
-  createdAt   DateTime @default(now())
-  updatedAt   DateTime @updatedAt
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  gamertag      String
+  profilephoto  String?  @db.VarChar(500)
+  online        Boolean  @default(false)
+  edition       Edition
+  mcVersion     String[]
+  region        String
+  playStyles    String[]
+  timezone      String
+  activeHours   Int[]
+  hasMic        Boolean  @default(false)
+  trustScore    Int      @default(100)
+  bio           String?  @db.VarChar(500)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 

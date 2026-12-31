@@ -13,7 +13,7 @@ export default function SidebarClient({ session }: { session: Session | null }) 
   const pathname = usePathname();
 
   return (
-    <div className="flex  flex-1 relative text-gray-500">
+    <div className="flex flex-1 relative text-gray-500">
       {session?.user ? (
     <aside className="fixed lg:sticky left-0 z-30 h-[calc(100vh-3rem)] w-65 bg-[var(--surface)] border-r border-white/[0.06] flex flex-col overflow-y-auto transition-transform duration-200 -translate-x-full lg:translate-x-0 p-4 gap-6">
       <nav className="flex flex-col gap-1.5">

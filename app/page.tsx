@@ -1,4 +1,4 @@
-import ProfileSection from "./components/profileSection";
+import ProfileSection from "./components/profile/profileSection";
 import SidebarList from "./components/BarNav/SidebarList";
 import BarMenu from "./components/BarNav/BarMenu";
 
@@ -105,7 +105,7 @@ export default function page() {
         </h1>
       </div>
     </div>
-            <ProfileSection />
+            {/* <ProfileSection /> */}
     </section>
 
   );
